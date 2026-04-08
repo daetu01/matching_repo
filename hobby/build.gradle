@@ -1,0 +1,48 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.sample'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+
+	// 1. JPA (DB 연결 및 ORM)
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// 2. Web (API 서버 구축)
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// 3. Database (테스트용 H2 - 메모리 DB)
+	// 실제 MySQL이나 PostgreSQL을 쓴다면 해당 드라이버로 교체하면 됩니다.
+	runtimeOnly 'com.h2database:h2'
+
+	// 4. Lombok (Getter, Setter 자동 생성)
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
+	// 5. Test (JUnit5)
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+
+	// 6. Redis
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	testCompileOnly 'org.projectlombok:lombok'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

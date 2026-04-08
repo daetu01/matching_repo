@@ -1,0 +1,27 @@
+# Frontend (Vite/Vue)
+web/node_modules/
+web/dist/
+web/.vite/
+web/.turbo/
+web/.cache/
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*
+web/pnpm-debug.log*
+web/.env
+web/.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Java / Gradle / Maven common
+**/target/
+**/.gradle/
+**/build/
